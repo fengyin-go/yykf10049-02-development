@@ -1,4 +1,5 @@
 import type { EntryRow } from './types'
+import { freshQ8GeoRows, freshQ8LocationRow } from './q8-scenario'
 
 // 示例数据：首次打开时播种，之后浏览器里的改动优先，重置才会回到这份。
 export const SEED_ROWS: Record<string, EntryRow[]> = {
@@ -38,7 +39,9 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
       "地形描述": "采样点位样例3",
       "负责人": "采样点位样例3",
       "附注": "采样点位样例3"
-    }
+    },
+    // Q8 露头采样点位：素描对照复访流程的原点位待办同步目标。
+    freshQ8LocationRow()
   ],
   "specimen": [
     {
@@ -760,6 +763,8 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
       "构造特征": "地质素描样例3",
       "负责人": "地质素描样例3",
       "附注": "地质素描样例3"
-    }
+    },
+    // Q8 露头：东 / 西两张同岩性独立素描 + 两张带复访回执的旧素描（内容见 q8-scenario）。
+    ...freshQ8GeoRows()
   ],
 }

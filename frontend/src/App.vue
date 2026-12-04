@@ -3,7 +3,13 @@
     <aside class="app-side">
       <h1 class="app-title">野外采样本</h1>
       <nav class="nav-list">
-        <RouterLink v-for="item in navItems" :key="item.path" :to="item.path" class="nav-item">
+        <RouterLink
+          v-for="item in navItems"
+          :key="item.path"
+          :to="item.path"
+          class="nav-item"
+          :data-testid="item.testid"
+        >
           {{ item.label }}
         </RouterLink>
       </nav>
@@ -18,5 +24,28 @@
 </template>
 
 <script setup lang="ts">
-const navItems = [{ label: "运营概览", path: "/" }, { label: "采样点位", path: "/location" }, { label: "样品登记", path: "/specimen" }, { label: "封袋记录", path: "/bag" }, { label: "现场拍照", path: "/photo" }, { label: "路线记录", path: "/route" }, { label: "环境条件", path: "/env_cond" }, { label: "地层描述", path: "/stratum" }, { label: "工具管理", path: "/tool" }, { label: "污染防控", path: "/contamination" }, { label: "流转链条", path: "/chain" }, { label: "标签打印", path: "/label" }, { label: "保存条件", path: "/preserve" }, { label: "出发清单", path: "/checklist" }, { label: "回网同步", path: "/sync" }, { label: "平行样品", path: "/duplicate" }, { label: "盲样插入", path: "/blind" }, { label: "钻孔记录", path: "/borehole" }, { label: "水样采集", path: "/water_sample" }, { label: "气体检测", path: "/gas" }, { label: "地质素描", path: "/geo_desc" }]
+const navItems: Array<{ label: string; path: string; testid?: string }> = [
+  { label: "运营概览", path: "/", testid: "nav-overview" },
+  { label: "采样点位", path: "/location", testid: "nav-location" },
+  { label: "样品登记", path: "/specimen" },
+  { label: "封袋记录", path: "/bag" },
+  { label: "现场拍照", path: "/photo" },
+  { label: "路线记录", path: "/route" },
+  { label: "环境条件", path: "/env_cond" },
+  { label: "地层描述", path: "/stratum" },
+  { label: "工具管理", path: "/tool" },
+  { label: "污染防控", path: "/contamination" },
+  { label: "流转链条", path: "/chain" },
+  { label: "标签打印", path: "/label" },
+  { label: "保存条件", path: "/preserve" },
+  { label: "出发清单", path: "/checklist" },
+  { label: "回网同步", path: "/sync" },
+  { label: "平行样品", path: "/duplicate" },
+  { label: "盲样插入", path: "/blind" },
+  { label: "钻孔记录", path: "/borehole" },
+  { label: "水样采集", path: "/water_sample" },
+  { label: "气体检测", path: "/gas" },
+  { label: "地质素描", path: "/geo_desc", testid: "nav-geo-desc" },
+  { label: "素描对照视图", path: "/sketch-compare", testid: "nav-sketch-compare" },
+]
 </script>

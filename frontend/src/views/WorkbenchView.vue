@@ -6,6 +6,14 @@
         <p class="page-desc">{{ meta.desc }}</p>
       </div>
       <div class="page-actions">
+        <RouterLink
+          v-if="meta.key === 'geo_desc'"
+          class="btn"
+          data-testid="open-sketch-compare"
+          to="/sketch-compare"
+        >
+          素描对照视图
+        </RouterLink>
         <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
@@ -14,6 +22,8 @@
         </button>
       </div>
     </header>
+
+    <RevisitTodoPanel v-if="meta.key === 'location'" />
 
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
@@ -103,6 +113,7 @@ import {
   moduleMeta,
   runAction as applyAction,
 } from '@/api/local-service'
+import RevisitTodoPanel from '@/components/RevisitTodoPanel.vue'
 import type { EntryRow } from '@/data/types'
 
 const props = defineProps<{ moduleKey: string }>()
